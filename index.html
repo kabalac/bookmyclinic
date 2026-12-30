@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Clinic WhatsApp AI — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6f2;--panel:#fff;--ink:#0b2e2a;--muted:#5b726d;--line:#d7e6df;--teal:#075e54;--green:#25d366;--green2:#128c7e;--mint:#dcf8c6;--chatbg:#ece5dd;--shadow:0 18px 50px rgba(7,94,84,.16);--radius:20px}
+@media(prefers-color-scheme:dark){:root{--bg:#071512;--panel:#0e2420;--ink:#eafff5;--muted:#9fc4b8;--line:#1d3d36;--teal:#0b3d36;--chatbg:#0b141a;--mint:#005c4b;--shadow:0 18px 50px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{min-height:40px;font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:26px 18px 48px}
+.intro{max-width:720px;margin:0 auto 26px;text-align:center}
+h1{font-family:Sora;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
+h1 span{color:var(--green2)}
+.lede{font-size:17px;line-height:1.55;color:var(--muted);margin:0 auto 18px;max-width:600px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:900;background:var(--green);color:#06351f}
+.btn.secondary{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.demo{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:26px;align-items:start;justify-content:center}
+/* phone */
+.phone{background:#111;border-radius:38px;padding:11px;box-shadow:var(--shadow)}
+.screen{background:var(--chatbg);border-radius:29px;overflow:hidden;display:flex;flex-direction:column;height:640px;max-height:78vh}
+.wa-head{background:var(--teal);color:#fff;padding:14px 16px;display:flex;gap:11px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:21px;flex:none}
+.wa-head b{display:block;font-size:16px}.wa-head small{opacity:.85}
+.wa-head .sp{flex:1}.wa-head .ic{opacity:.9;font-size:18px}
+.chat{flex:1;overflow-y:auto;padding:16px 12px;background-image:radial-gradient(rgba(7,94,84,.07) 1px,transparent 1px);background-size:18px 18px}
+.day{text-align:center;margin:4px 0 14px}.day span{background:var(--panel);color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.msg{max-width:84%;padding:9px 11px 6px;border-radius:12px;margin:0 0 9px;line-height:1.42;font-size:14.5px;box-shadow:0 1px 2px rgba(0,0,0,.14);white-space:pre-line;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+.bot{background:var(--panel);border-top-left-radius:3px}
+.me{background:var(--mint);margin-left:auto;border-top-right-radius:3px}
+.time{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:3px}
+.card-in{background:rgba(7,94,84,.06);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:13.5px}
+.typing{display:inline-flex;gap:4px;padding:12px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 4px}
+.chip{border:1.5px solid var(--green2);color:var(--green2);background:var(--panel);border-radius:999px;padding:8px 13px;font-weight:800;font-size:13.5px}
+.chip:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.composer{display:flex;gap:8px;padding:10px 12px 14px;align-items:center}
+.composer input{flex:1;border:0;border-radius:999px;padding:12px 16px;background:var(--panel);color:var(--ink);min-width:0;outline:none}
+.send{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--green2);color:#fff;font-size:19px}
+.demo-label{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0;font-weight:700}
+/* dashboard */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h2{margin:0 0 4px;font-family:Sora;font-size:24px;letter-spacing:-.02em}
+.panel .hint{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.stat{background:rgba(37,211,102,.1);border-radius:14px;padding:13px}
+.stat b{font-family:Sora;font-size:26px;display:block}.stat span{font-size:12.5px;color:var(--muted);font-weight:700}
+.appt{display:flex;gap:13px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.appt .when{width:74px;flex:none;text-align:center;background:rgba(7,94,84,.07);border-radius:12px;padding:8px 4px}
+.appt .when b{display:block}.appt .when span{font-size:12px;color:var(--muted);font-weight:700}
+.appt .who{flex:1;min-width:0}.appt .who b{display:block}.appt .who span{color:var(--muted);font-size:13.5px}
+.badge{font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;background:#e3f7e9;color:#087f3d;white-space:nowrap}
+.badge.new{background:#fff3d6;color:#966600}.badge.reminded{background:#e2efff;color:#1756b8}
+@media(prefers-color-scheme:dark){.badge{background:#123c28;color:#7ee2a8}.badge.new{background:#3d2f08;color:#ffd166}.badge.reminded{background:#122c4d;color:#8db8ff}}
+.toggle-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.toggle-row b{display:block}.toggle-row span{color:var(--muted);font-size:13.5px;line-height:1.4;display:block;margin-top:2px}
+.switch{width:58px;height:34px;flex:none;border-radius:999px;border:0;background:#c9d8d2;position:relative;transition:.2s}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch[aria-checked="true"]{background:var(--green2)}.switch[aria-checked="true"]::after{left:28px}
+.wide-btn{width:100%;margin-top:12px}
+footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--teal);color:#fff;padding:13px 19px;border-radius:999px;font-weight:800;box-shadow:var(--shadow);transition:.3s;z-index:9;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,430px)}.screen{height:620px}}
+@media(max-width:480px){.wrap{padding:20px 13px 40px}.panel{padding:18px}.appt .when{width:62px}.badge{display:none}.badge.new{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1>Patients book on WhatsApp.<br/>You just <span>see the appointments.</span></h1>
+    <p class="lede">Try it like a patient would — book a visit in the chat, and watch it appear on the clinic dashboard. Then see the reminder your patient receives.</p>
+    <div class="actions">
+      <button class="btn" id="tryBtn">Try booking</button>
+      <button class="btn secondary" id="reminderBtnTop">See a reminder</button>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div id="phoneWrap">
+      <div class="phone"><div class="screen">
+        <div class="wa-head">
+          <div class="avatar" aria-hidden="true">🦷</div>
+          <div><b>SmileCare Dental, Indiranagar</b><small id="clinicStatus">online · replies instantly</small></div>
+          <div class="sp"></div><div class="ic" aria-hidden="true">📞&nbsp;&nbsp;⋮</div>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="composer" id="composer">
+          <input id="input" placeholder="Message" autocomplete="off" aria-label="Type a message to the clinic"/>
+          <button class="send" type="submit" aria-label="Send message">➤</button>
+        </form>
+      </div></div>
+      <p class="demo-label">Sample clinic demo — no real booking is made.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Clinic dashboard</h2>
+      <p class="hint" id="dashDate"></p>
+      <div class="stats">
+        <div class="stat"><b id="stBooked">6</b><span>Booked today</span></div>
+        <div class="stat"><b id="stRemind">5</b><span>Reminders sent</span></div>
+      </div>
+      <div id="apptList"></div>
+      <div class="toggle-row">
+        <div><b>Human takeover</b><span>Pause the AI anytime and reply yourself from the same number.</span></div>
+        <button class="switch" id="takeover" role="switch" aria-checked="false" aria-label="Human takeover"></button>
+      </div>
+      <button class="btn wide-btn" id="reminderBtn">Send a sample reminder to the chat</button>
+      <button class="btn secondary wide-btn" id="resetBtn">Reset demo</button>
+    </div>
+  </div>
+
+  <footer>Demo with a sample clinic and sample patients. In a real setup, the assistant answers only from your clinic's own services, fees, and timings — medical questions go to your staff.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CLINIC={name:"SmileCare Dental, Indiranagar",short:"SmileCare Dental",doctor:"Dr. Ananya Rao",
+ hours:"Mon–Sat, 10 AM – 8 PM",address:"100 Ft Road, Indiranagar (2 min from metro)",
+ services:[{n:"Cleaning & checkup",fee:800,dur:"30 min"},{n:"Tooth pain / filling",fee:1500,dur:"45 min"},{n:"Root canal consult",fee:500,dur:"30 min"},{n:"Braces consult",fee:600,dur:"30 min"}]};
+var SLOTS=["10:00 AM","11:30 AM","12:30 PM","4:00 PM","5:30 PM","7:00 PM"];
+var TAKEN={"11:30 AM":1,"5:30 PM":1};
+var step="idle", draft={}, takeover=false;
+var booked=6, reminded=5;
+var chat=document.getElementById("chat"), chipsEl=document.getElementById("chips"), input=document.getElementById("input");
+function now(){var d=new Date(),h=d.getHours(),m=("0"+d.getMinutes()).slice(-2),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+m+" "+ap}
+function scrollChat(){chat.scrollTop=chat.scrollHeight}
+function bubble(text,who,card){
+ var d=document.createElement("div");d.className="msg "+(who==="me"?"me":"bot");
+ d.textContent=text;
+ if(card){var c=document.createElement("div");c.className="card-in";c.innerHTML=card;d.appendChild(c)}
+ var t=document.createElement("span");t.className="time";t.textContent=now()+(who==="me"?" ✓✓":"");d.appendChild(t);
+ chat.appendChild(d);scrollChat();return d;
+}
+function botSay(text,card,after){
+ var tp=document.createElement("div");tp.className="msg bot typing";tp.innerHTML="<i></i><i></i><i></i>";chat.appendChild(tp);scrollChat();
+ setTimeout(function(){tp.remove();bubble(text,"bot",card);if(after)after()},650+Math.random()*450);
+}
+function setChips(list){
+ chipsEl.innerHTML="";
+ list.forEach(function(c){
+  var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=c.label;
+  if(c.disabled)b.disabled=true;
+  b.onclick=function(){if(c.disabled)return;userSay(c.label);c.fn&&c.fn()};
+  chipsEl.appendChild(b);
+ });
+}
+function homeChips(){setChips([
+ {label:"📅 Book appointment",fn:startBooking},
+ {label:"💰 Fees & timings",fn:fees},
+ {label:"🔁 Reschedule",fn:reschedule},
+ {label:"📍 Location",fn:locationMsg},
+ {label:"🙋 Talk to staff",fn:human}
+])}
+function userSay(text){bubble(text,"me")}
+function greet(){
+ botSay("Namaste! 🙏 Welcome to "+CLINIC.name+".\nI'm the clinic's AI assistant — I can book your appointment, share fees, or connect you to our staff.\n\nHow can I help you today?",null,homeChips);
+}
+function fees(){
+ var lines=CLINIC.services.map(function(s){return "• "+s.n+" — ₹"+s.fee.toLocaleString("en-IN")+" ("+s.dur+")"}).join("\n");
+ botSay("Here are our services with "+CLINIC.doctor+":\n"+lines+"\n\n🕙 Timings: "+CLINIC.hours+"\n📍 "+CLINIC.address,null,function(){
+  setChips([{label:"📅 Book appointment",fn:startBooking},{label:"🙋 Talk to staff",fn:human}]);
+ });
+}
+function locationMsg(){
+ botSay("📍 "+CLINIC.name+"\n"+CLINIC.address+"\n\nTap for directions: maps.google.com/?q="+encodeURIComponent(CLINIC.name),null,homeChips);
+}
+function human(){
+ botSay("Of course 🙋 I've alerted our front desk — a staff member will reply here within a few minutes during clinic hours ("+CLINIC.hours+").\n\nMeanwhile, I can still book or reschedule for you instantly.",null,homeChips);
+}
+function reschedule(){
+ botSay("No problem. I found your upcoming visit:\n\n📅 Tomorrow, 5:30 PM — "+CLINIC.services[0].n+" with "+CLINIC.doctor+"\n\nWhich new time works better?",null,function(){pickDate(true)});
+}
+function startBooking(){
+ step="service";draft={};
+ botSay("Great! What would you like to book with "+CLINIC.doctor+"?",null,function(){
+  setChips(CLINIC.services.map(function(s){return{label:s.n+" · ₹"+s.fee.toLocaleString("en-IN"),fn:function(){draft.service=s;pickDate(false)}}}));
+ });
+}
+function nextDays(){
+ var out=[],d=new Date();
+ for(var i=0;i<4;i++){var x=new Date(d);x.setDate(d.getDate()+i);
+  var label=i===0?"Today":i===1?"Tomorrow":x.toLocaleDateString("en-IN",{weekday:"short"});
+  out.push({label:label+" · "+x.toLocaleDateString("en-IN",{day:"numeric",month:"short"})});}
+ return out;
+}
+function pickDate(isReschedule){
+ step="date";
+ if(!isReschedule)botSay("Which day suits you?",null,showDates);else showDates();
+ function showDates(){
+  setChips(nextDays().map(function(d){return{label:d.label,fn:function(){draft.day=d.label;pickTime(isReschedule)}}}));
+ }
+}
+function pickTime(isReschedule){
+ step="time";
+ botSay("Available slots on "+draft.day+":",null,function(){
+  setChips(SLOTS.map(function(s){return{label:s+(TAKEN[s]?" · full":""),disabled:!!TAKEN[s],fn:function(){draft.time=s;isReschedule?confirmReschedule():askName()}}}));
+ });
+}
+function askName(){
+ step="name";setChips([]);
+ botSay("Almost done! May I have the patient's name for the booking?");
+ input.focus();
+}
+function confirmCard(){
+ step="confirm";
+ var s=draft.service;
+ botSay("Please confirm your appointment:", "👤 <b>"+escapeHtml(draft.name)+"</b><br>🩺 "+s.n+" with "+CLINIC.doctor+"<br>📅 "+draft.day+" at "+draft.time+"<br>💰 ₹"+s.fee.toLocaleString("en-IN")+" · pay at clinic",
+ function(){setChips([
+  {label:"✅ Confirm booking",fn:doBook},
+  {label:"🕐 Change time",fn:function(){pickTime(false)}},
+  {label:"✖ Cancel",fn:function(){step="idle";botSay("No problem, cancelled. Anything else I can help with?",null,homeChips)}}
+ ])});
+}
+function doBook(){
+ step="idle";booked++;
+ document.getElementById("stBooked").textContent=booked;
+ addAppt(draft.name,draft.service.n,draft.day,draft.time);
+ botSay("✅ Booked! "+draft.name+", you're confirmed for "+draft.service.n+" on "+draft.day+" at "+draft.time+" with "+CLINIC.doctor+".\n\nI'll remind you a day before and an hour before. Reply RESCHEDULE anytime to change. See you soon! 🙏",null,homeChips);
+ toast("New booking added to the clinic dashboard");
+}
+function confirmReschedule(){
+ step="idle";
+ botSay("✅ Done! Your visit is moved to "+draft.day+" at "+draft.time+". A fresh reminder will follow. Anything else?",null,homeChips);
+ toast("Appointment rescheduled");
+}
+function escapeHtml(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+/* dashboard */
+var seed=[["Priya Nair","Cleaning & checkup","Today","10:00 AM","reminded","Reminded ✓"],
+["Arun Kumar","Tooth pain / filling","Today","12:30 PM","confirmed","Confirmed"],
+["Sneha Reddy","Root canal consult","Today","4:00 PM","confirmed","Confirmed"],
+["Vikram Shetty","Braces consult","Today","7:00 PM","reminded","Reminded ✓"]];
+function renderSeed(){
+ var list=document.getElementById("apptList");list.innerHTML="";
+ seed.forEach(function(a){list.appendChild(apptRow(a[0],a[1],a[2],a[3],a[4],a[5]))});
+}
+function apptRow(name,service,day,time,cls,badge){
+ var d=document.createElement("div");d.className="appt";
+ d.innerHTML='<div class="when"><b>'+escapeHtml(time.split(" ")[0])+'</b><span>'+escapeHtml(time.split(" ")[1]||"")+' · '+escapeHtml(day.split(" ·")[0])+'</span></div>'+
+ '<div class="who"><b>'+escapeHtml(name)+'</b><span>'+escapeHtml(service)+' · via WhatsApp AI</span></div>'+
+ '<span class="badge '+cls+'">'+badge+'</span>';
+ return d;
+}
+function addAppt(name,service,day,time){
+ var list=document.getElementById("apptList");
+ list.insertBefore(apptRow(name,service,day,time,"new","New booking"),list.firstChild);
+}
+/* free text */
+document.getElementById("composer").addEventListener("submit",function(e){
+ e.preventDefault();
+ var text=input.value.trim();if(!text)return;input.value="";
+ userSay(text);
+ if(takeover){botSay("👩‍⚕️ (Staff replying) Thanks for your message — a team member is handling this chat now. The AI is paused.",null,function(){setChips([])});return}
+ if(step==="name"){
+   draft.name=text.replace(/^(my name is|i am|i'm)\s+/i,"").trim()||"Patient";
+   confirmCard();return;
+ }
+ var t=text.toLowerCase();
+ if(/fee|price|cost|charge|timing|open|hour/.test(t))fees();
+ else if(/book|appointment|slot|visit/.test(t))startBooking();
+ else if(/reschedul|change.*time|postpone/.test(t))reschedule();
+ else if(/where|location|address|direction|reach/.test(t))locationMsg();
+ else if(/human|staff|talk|call|person|reception/.test(t))human();
+ else if(/pain|hurt|bleed|fever|emergency|swell/.test(t))
+   botSay("I'm sorry you're in discomfort 🙏 I can't give medical advice, but I can get you seen quickly — the earliest slot is today at 4:00 PM. If this is an emergency, please call the clinic or visit the nearest hospital.",null,function(){
+     setChips([{label:"📅 Book earliest slot",fn:startBooking},{label:"🙋 Talk to staff",fn:human}])});
+ else if(/hi|hello|hey|namaste/.test(t))botSay("Hello! 👋 How can I help — booking, fees, or timings?",null,homeChips);
+ else if(/thank/.test(t))botSay("You're welcome! 🙏 Take care, and message anytime.",null,homeChips);
+ else botSay("I can help with bookings, fees & timings, rescheduling, and directions. For anything else, I'll connect you to our staff. What would you like?",null,homeChips);
+});
+function addDay(){var d=document.createElement("div");d.className="day";d.innerHTML="<span>Today</span>";chat.appendChild(d)}
+/* controls */
+var takeoverEl=document.getElementById("takeover");
+takeoverEl.onclick=function(){
+ takeover=takeoverEl.getAttribute("aria-checked")!=="true";
+ takeoverEl.setAttribute("aria-checked",takeover);
+ document.getElementById("clinicStatus").textContent=takeover?"staff is replying · AI paused":"online · replies instantly";
+ toast(takeover?"Human takeover ON — AI paused in the chat":"AI resumed");
+ if(takeover)botSay("👩‍⚕️ Hi, this is the front desk. I've taken over this chat — how can I help?",null,function(){setChips([])});
+ else botSay("I'm back 🤖 The AI assistant is handling this chat again.",null,homeChips);
+};
+function sendReminder(){
+ reminded++;document.getElementById("stRemind").textContent=reminded;
+ document.getElementById("phoneWrap").scrollIntoView({behavior:"smooth",block:"center"});
+ botSay("⏰ Reminder from "+CLINIC.short+": your appointment is tomorrow at 5:30 PM with "+CLINIC.doctor+".\n\nReply CONFIRM to keep it, or RESCHEDULE to pick another time.",null,function(){
+  setChips([
+   {label:"✅ Confirm",fn:function(){botSay("Perfect, see you tomorrow! 🙏 Please arrive 5 minutes early.",null,homeChips)}},
+   {label:"🔁 Reschedule",fn:reschedule}
+  ])});
+}
+document.getElementById("reminderBtn").onclick=sendReminder;
+document.getElementById("reminderBtnTop").onclick=sendReminder;
+document.getElementById("resetBtn").onclick=function(){
+ booked=6;reminded=5;step="idle";draft={};
+ document.getElementById("stBooked").textContent=booked;
+ document.getElementById("stRemind").textContent=reminded;
+ renderSeed();chat.innerHTML="";addDay();greet();toast("Demo reset");
+};
+document.getElementById("tryBtn").onclick=function(){
+ document.getElementById("phoneWrap").scrollIntoView({behavior:"smooth",block:"center"});
+ setTimeout(function(){if(step==="idle"&&!takeover)startBooking()},450);
+};
+var toastTimer;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
+/* init */
+document.getElementById("dashDate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · bookings from WhatsApp";
+renderSeed();addDay();greet();
+</script>
+</body>
+</html>
